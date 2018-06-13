@@ -1,6 +1,8 @@
 **I. PREREQUISITE**
 ----
   Some API need token or/and project id. This describes how to get token and where to grab project id when you are running project.
+
+  _Note: token and project id have uuid format._
   
 ***1. Get token***
 * **CURL**
@@ -38,7 +40,7 @@
 
 ***2. Get project id***
 
-  In order get project-id, you need start openbaton then enter into browser the following url, then navigate to page of project list.
+  In order get project-id, you need start openbaton, enter into browser the following url after that, navigate to page of project list.
 
 * **URL**
 
