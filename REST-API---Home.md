@@ -37,7 +37,8 @@
   The value of attribute "value" is token string. In this example, token is `08365a4b-9607-4397-80ad-4183cc5fc9b6`
 
 ***2. Get project id***
-* **CURL**
+  In order get project-id, you need start openbaton then enter into browser the following url, then navigate to page of project list.
+* **URL**
 
   http://localhost:8080/#/projects
 
