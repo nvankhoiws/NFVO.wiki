@@ -43,3 +43,25 @@
 
 * **Notes:**
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/project-id.png)
+
+## II. Network Service Descriptor REST API
+
+## III. Virtual Network Function Descriptor REST API
+
+## IV. Network Service Record REST API
+
+## V. Virtual Network Function Records REST API
+
+## VI. VimInstance REST API
+
+## VII. VNFPackage REST API
+
+## VIII. User REST API
+
+## IX. Project REST API
+
+## X. Key REST API
+
+## XI.  Virtual Network Function Manager (VNFM) REST API
+
+## XII.  Other REST API
