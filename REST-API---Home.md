@@ -1,8 +1,12 @@
 **I. PREREQUISITE**
 ----
-  Some API need token or/and project id. This describes how to get token and where to grab project id when you are running project.
+  - Some API need token or/and project id. This describes how to get token and where to grab project id when you are running project.
 
-  _Note: token and project id have uuid format._
+    _Note: token and project id have uuid format._
+    
+  - Most of APIs I use curl to present, if you prefer use a software client like postman, you can generate normal calling by this guide:
+      + Go into Postman, then press to buttion "Import", select "raw" tab. then press OK, Postman will automatically convert for to normal calling for you.
+  
   
 ***1. Get token***
 * **CURL**
