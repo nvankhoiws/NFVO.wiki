@@ -105,19 +105,19 @@ Entry point: `/api/v1/datacenters`
 
   Login by username = `admin` and password = `openbaton`
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/login_screen.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/login_screen.png)
 
 * **Step 2:**
 
   Go to page `Manage PoPs` ->  `PoP instances`
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/go_to_pop.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/go_to_pop.png)
   
   Press button `Register a new PoP`
   
   You can use `Form input` or `File input` in order to enter information. In this case, I paste json string directly to input form 
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_input_form.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_input_form.png)
   
   Press `Send`
 
@@ -125,31 +125,31 @@ Entry point: `/api/v1/datacenters`
 
   If you open javascript debugger, you are able to inspect the called api with entry point is `/api/v1/datacenters`
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/registor_new_PoP_angular_controller.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/registor_new_PoP_angular_controller.png)
   
   You may notice that, before send POST request, the request's header is automatically added some attributes such as `Accep` `Authorization`  `Content-type` and `project-id`:
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_custom_header.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_custom_header.png)
 
 * **Step 4:**
   
   It will call REST Service with entry point `/api/v1/datacenters` , and the method named `create`. In method `create`, continue call to method `add` with parameter are the object vim which you want to add and project-id
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_first_call2api.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_first_call2api.png)
   
   UI will load progress bar
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_progress_bar.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_progress_bar.png)
     
 * **Step 5:**
 
   Inside `add` method, have several tasks and executed by order: `validateVimInstance` (validate input json) and `resfresh` (actually to save this vim instance)
 
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_add_method.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_add_method.png)
   
   If vim instance have `name`/`tenant`/`keypair`/`username`/`password`/`type` is `null`/empty, or may it has already existed, this method will throw `BadRequestException` 
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_validatedVimInstance.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_validatedVimInstance.png)
 
 * **Step 6:**
 
@@ -157,7 +157,7 @@ Entry point: `/api/v1/datacenters`
 
   In order to do that, it will call method `refresh` method
   
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_refresh_method.png)
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_refresh_method.png)
   
   Inside `refresh` method, have some small steps:
     
