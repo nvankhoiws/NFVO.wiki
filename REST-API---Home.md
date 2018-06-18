@@ -4,8 +4,8 @@
 
     _Note: token and project id have uuid format._
     
-  - Most of APIs I use curl to present, if you prefer use a software client like postman, you can generate normal calling by this guide:
-      + Go into Postman, then press to buttion "Import", select "raw" tab. then press OK, Postman will automatically convert for to normal calling for you.
+  - Most of APIs presented by curl, if you prefer use a software client like Postman, you can generate normal calling followed by this guide:
+      + Go into Postman, then press to button "Import", select "raw" tab. then press OK, Postman will automatically convert to a easy-look, normal request.
   
   
 ***1. Get token***

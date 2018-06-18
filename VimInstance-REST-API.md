@@ -4,10 +4,7 @@ Entry point: `/api/v1/datacenters`
 
 * **CURL**
 
-  <pre>
-  curl 'http://localhost:8080/api/v1/datacenters' -i -X POST -H 'project-id: 8a387f1e-
-  9a42-43c7-bab0-3915719c6fca' -H 'Authorization: Bearer e92dfd35-4a7e-4d33-9592-
-  5f1ac595095e' -H 'Content-Type: application/json' -d `string_of_json` </pre>
+  curl 'http://localhost:8080/api/v1/datacenters' -i -X POST -H 'project-id: 37074679-7872-4250-80f2-409ca0ac39fd' -H 'Authorization: Bearer f081a008-86dd-4be6-83c3-582b25f8293b' -H 'Content-Type: application/json' -d `string_of_json`
 
 * **Method:**
 
@@ -16,7 +13,7 @@ Entry point: `/api/v1/datacenters`
 * **Sample Call:**
 
   <pre>
-    curl 'http://localhost:8080/api/v1/datacenters' -i -X POST -H 'project-id: 37074679-7872-4250-80f2-409ca0ac39fd' -H 'Authorization: Bearer 320acb15-7d52-451a-929a-04d47383d8cd' -H 'Content-Type: application/json' -d '{
+    curl 'http://localhost:8080/api/v1/datacenters' -i -X POST -H 'project-id: 37074679-7872-4250-80f2-409ca0ac39fd' -H 'Authorization: Bearer ab555257-2076-4c93-867b-927432c05503' -H 'Content-Type: application/json' -d '{
         "name":"test-vim-instance",
         "authUrl":"http://192.168.0.5:5000/v2.0",
         "tenant":"tenantName",
@@ -36,40 +33,152 @@ Entry point: `/api/v1/datacenters`
 
 * **Sample Response:**
 
-  <pre>{
-    "value": "08365a4b-9607-4397-80ad-4183cc5fc9b6",
-    "expiration": "Jun 12, 2018 9:58:09 PM",
-    "tokenType": "bearer",
-    "refreshToken": {
-      "expiration": "Jul 12, 2018 9:38:09 PM",
-      "value": "7bcc14f0-1afd-4c18-919b-fb2aa36ee7ca"
+  <pre>
+  HTTP/1.1 201 Created
+  Content-Type: application/json
+  Content-Length: 1676
+  {
+    "id" : "07241c3b-9d50-44ba-a495-9d3b96c226bd",
+    "version" : 0,
+    "name" : "An example of a VimInstance",
+    "authUrl" : "A Url",
+    "tenant" : "demo",
+    "username" : "User",
+    "password" : "12345",
+    "keyPair" : "test-key-pair",
+    "location" : {
+      "id" : "68374c3b-9d50-44bc-a435-9d3b96c226db",
+      "version" : 0,
+      "name" : "Berlin",
+      "latitude" : "52.525876",
+      "longitude" : "13.314400"
     },
-    "scope": [
-      "read",
-      "write"
-    ],
-    "additionalInformation": {}
-  }</pre>
+    "securityGroups" : [ ],
+    "flavours" : [ {
+      "id" : "de00be44-6bac-4e69-8e24-77d82d4b63ce",
+          "version" : 0,
+          "flavour_key" : "m1.tiny",
+          "extId" : "1",
+          "ram" : 512,
+          "disk" : 1,
+          "vcpus" : 1
+        } ],
+        "type" : "openstack",
+        "images" : [ {
+          "id" : "ab90ae11-267e-4ee6-b623-0d3d42f910ec",
+          "version" : 0,
+          "extId" : "30ecc9a1-53bb-451a-a9f3-adf460d4cb94",
+          "name" : "ImageName",
+          "minRam" : 0,
+          "minDiskSpace" : 0,
+          "minCPU" : "0",
+          "diskFormat" : "OPTIONAL.OF(QCOW2)",
+          "containerFormat" : "OPTIONAL.OF(BARE)",
+          "created" : 1488201198771,
+          "updated" : 1488201198771,
+          "public" : false
+        } ],
+        "networks" : [ {
+          "id" : "3b772bbb-45fe-4f06-a0e5-c21b9bbe0367",
+          "version" : 0,
+          "name" : "private1",
+          "extId" : "26e791ac-5215-4663-b393-3303e310c42e",
+          "external" : false,
+          "shared" : false,
+          "subnets" : [ {
+            "id" : "49920742-992c-4097-aa78-0592498b1d40",
+            "version" : 0,
+            "name" : "private_subnet",
+            "extId" : "fa3a5781-dee1-4b96-8aa9-01488a60acaa",
+            "networkId" : "26e791ac-5215-4663-b393-3303e310c42e",
+            "cidr" : "192.168.216.0/24",
+            "gatewayIp" : "192.168.216.1"
+          } ]
+        } ],
+        "projectId" : "8a387f1e-9a42-43c7-bab0-3915719c6fca",
+        "active" : false
+      }</pre>
 
-* **Notes:**
+**2. Adding a VimInstance (illustrated by ui)**
 
-  The value of attribute "value" is token string. In this example, token is `08365a4b-9607-4397-80ad-4183cc5fc9b6`
+* **Step 1:**
 
-**2. Get project id**
+  Login by username = `admin` and password = `openbaton`
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/login_screen.png)
 
-  In order get project-id, you need start openbaton, enter into browser the following url after that, navigate to page of project list.
+* **Step 2:**
 
-* **URL**
+  Go to page `Manage PoPs` ->  `PoP instances`
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/go_to_pop.png)
+  
+  Press button `Register a new PoP`
+  
+  You can use `Form input` or `File input` in order to enter information. In this case, I paste json string directly to input form 
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_input_form.png)
+  
+  Press `Send`
 
-  http://localhost:8080/#/projects
+* **Step 3:**
 
-* **Notes:**
-  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/project-id.png)
+  If you open javascript debugger, you are able to inspect the called api with entry point is `/api/v1/datacenters`
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/registor_new_PoP_angular_controller.png)
+  
+  You may notice that, before send POST request, the request's header is automatically added some attributes such as `Accep` `Authorization`  `Content-type` and `project-id`:
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_custom_header.png)
 
-**2. Retrieving all VimInstances**
+* **Step 4:**
+  
+  It will call REST Service with entry point `/api/v1/datacenters` , and the method named `create`. In method `create`, continue call to method `add` with parameter are the object vim which you want to add and project-id
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_first_call2api.png)
+  
+  UI will load progress bar
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_progress_bar.png)
+    
+* **Step 5:**
 
-**3. Retrieving a VimInstances**
+  Inside `add` method, have several tasks and executed by order: `validateVimInstance` (validate input json) and `resfresh` (actually to save this vim instance)
 
-**4. Updating a VimInstance**
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_add_method.png)
+  
+  If vim instance have `name`/`tenant`/`keypair`/`username`/`password`/`type` is `null`/empty, or may it has already existed, this method will throw `BadRequestException` 
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_validatedVimInstance.png)
 
-**5. Removing a VimInstances**
+* **Step 6:**
+
+  After `validatedVimInstance` succeeds, according to vim's information, it will get full information by call to running VIM controller. Technically speaking, it will push a queue messaging (RabbitMQ) to ask VIM controller what exactlly it is managing.   
+
+  In order to do that, it will call method `refresh` method
+  
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/vim_instance_refresh_method.png)
+  
+  Inside `refresh` method, have some small steps:
+    
+      + Get queue information
+      
+      + Get full vim information
+      
+      + Save vim instance into database of NFVO
+  
+* **Step 7:**
+
+  
+    
+  
+  
+* **Step 8:**
+      
+**3. Retrieving all VimInstances**
+
+**4. Retrieving a VimInstances**
+
+**5. Updating a VimInstance**
+
+**6. Removing a VimInstances**
