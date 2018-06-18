@@ -59,7 +59,7 @@
 
 ## VI. VimInstance REST API
 
-    Read [VimInstance REST API](https://github.com/nvankhoiws/NFVO/wiki/VimInstance-REST-API) page.
+    Read https://github.com/nvankhoiws/NFVO/wiki/VimInstance-REST-API page.
 
 ## VII. VNFPackage REST API
 
