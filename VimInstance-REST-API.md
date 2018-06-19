@@ -169,12 +169,40 @@ Entry point: `/api/v1/datacenters`
   
 * **Step 7:**
 
+  Get queue information (method `getVim`)
   
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_getVim_method.png)
     
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_getVim_method2.png)
   
+  ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_getVim_method3.png)
   
 * **Step 8:**
-      
+
+    Call to VIM controller through RabbitMQ (get full vim information)
+    
+    ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_refresh_executeRPC.png)
+    
+    Inside `executeRPC`, we create connection, channel, queue
+    
+    ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_executeRPC.png)
+    
+    If we observe in RabbitMQ Management page, a new queue appears, however, we cannot get messages from this queue because it is locked
+    
+    ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_rabbitmq_establish_new_queue.png)
+    
+    ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_get_message_from_mq_management.png)
+    
+    The receiver is a `test-plugin` which will receive message and return full vim instance information include networks and images that vim instances is managing
+    
+    ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_full_vim_info.png)
+       
+* **Step 9:**
+
+    After `test-plugin` return information, api will save vim instance information inside it's database, and display on UI the message `created`. It is appeared in the list of all vim instances that NVFO is managing.
+    
+    ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_created.png)  
+        
 **3. Retrieving all VimInstances**
 
 **4. Retrieving a VimInstances**
