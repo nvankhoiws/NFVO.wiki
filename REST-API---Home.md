@@ -1,3 +1,7 @@
+*PLEASE NOTICE*
+  
+  This document is wrote under preference of API document publish by openbaton. You can see full document here: [API DOC](http://get.openbaton.org/api/ApiDoc.pdf)
+
 **I. PREREQUISITE**
 ----
   - Some API need token or/and project id. This describes how to get token and where to grab project id when you are running project.
@@ -51,6 +55,7 @@
   http://localhost:8080/#/projects
 
 * **Notes:**
+  
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/project-id.png)
 
 ## II. Network Service Descriptor REST API
@@ -62,9 +67,9 @@
 ## V. Virtual Network Function Records REST API
 
 ## VI. VimInstance REST API
-
-    Read https://github.com/nvankhoiws/NFVO/wiki/VimInstance-REST-API page.
-
+  
+   Read [VIM Instance REST API](https://github.com/nvankhoiws/NFVO/wiki/VimInstance-REST-API) page
+   
 ## VII. VNFPackage REST API
 
 ## VIII. User REST API
