@@ -1,6 +1,6 @@
 *PLEASE NOTICE*
   
-  This document is wrote under preference of API document publish by openbaton. You can see full document here: [API DOC](http://get.openbaton.org/api/ApiDoc.pdf)
+  This document is wrote with reference of API document published by openbaton. You can see full document here: [API DOC](http://get.openbaton.org/api/ApiDoc.pdf)
 
 **I. PREREQUISITE**
 ----
