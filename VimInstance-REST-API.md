@@ -115,15 +115,15 @@ Entry point: `/api/v1/datacenters`
   
   Press button `Register a new PoP`
   
-  You can use `Form input` or `File input` in order to enter information. In this case, I paste json string directly to input form 
+  You can use `Form input` or `File input` in order to enter basic information of the running vim that you want to add. In this case, In below case, I paste json string directly to input form.
   
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_input_form.png)
   
-  Press `Send`
+  Press `Send` button
 
 * **Step 3:**
 
-  If you open javascript debugger, you are able to inspect the called api with entry point is `/api/v1/datacenters`
+  If you open javascript debugger, you will be able to inspect the called api with entry point is `/api/v1/datacenters`
   
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/registor_new_PoP_angular_controller.png)
   
@@ -133,27 +133,27 @@ Entry point: `/api/v1/datacenters`
 
 * **Step 4:**
   
-  It will call REST Service with entry point `/api/v1/datacenters` , and the method named `create`. In method `create`, continue call to method `add` with parameter are the object vim which you want to add and project-id
+  It will call REST Service with entry point `/api/v1/datacenters` and map into method `create`. In method `create`, continue call to method `add` with parameter are the object vim and project-id
   
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_first_call2api.png)
   
-  UI will load progress bar
+  UI simutaneously load progress bar
   
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_progress_bar.png)
     
 * **Step 5:**
 
-  Inside `add` method, have several tasks and executed by order: `validateVimInstance` (validate input json) and `resfresh` (actually to save this vim instance)
+  Inside `add` method, several smalled tasks executed by order: `validateVimInstance` (validate input json) and `resfresh` (actually to save this vim instance)
 
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_add_method.png)
   
-  If vim instance have `name`/`tenant`/`keypair`/`username`/`password`/`type` is `null`/empty, or may it has already existed, this method will throw `BadRequestException` 
+  If vim instance have `name`/`tenant`/`keypair`/`username`/`password`/`type` is `null`/empty, or existence is TRUE, this method will throw `BadRequestException` 
   
   ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_validatedVimInstance.png)
 
 * **Step 6:**
 
-  After `validatedVimInstance` succeeds, according to vim's information, it will get full information by call to running VIM controller. Technically speaking, it will push a queue messaging (RabbitMQ) to ask VIM controller what exactlly it is managing.   
+  After `validatedVimInstance` succeeds, it will get full information by call to a VIM controller. Technically speaking, it will push a request into message queue (RabbitMQ) to ask VIM controller what exactlly it is managing.   
 
   In order to do that, it will call method `refresh` method
   
@@ -183,7 +183,7 @@ Entry point: `/api/v1/datacenters`
     
     ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_refresh_executeRPC.png)
     
-    Inside `executeRPC`, we create connection, channel, queue
+    Inside `executeRPC`, we create connection, channel, queue to connect to RabbitMQ
     
     ![](https://github.com/nvankhoiws/NFVO/blob/maven-migrate/images/vim_instance_executeRPC.png)
     
